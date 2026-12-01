@@ -1,0 +1,877 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skillora - Education Platform</title>
+
+<style>
+:root {
+    --green: #245b45;
+    --orange: #ff8057;
+    --cream: #f8f6ed;
+    --mint: #dcefe3;
+    --dark: #172b24;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+}
+
+.wrap {
+    width: 90%;
+    max-width: 1160px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+header {
+    padding: 22px 0;
+    background: var(--cream);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #e8e8dd;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--orange);
+}
+
+.nav-btn, .btn {
+    background: var(--green);
+    color: white;
+    padding: 13px 20px;
+    border-radius: 7px;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn:hover, .nav-btn:hover {
+    background: var(--orange);
+    transform: translateY(-2px);
+}
+
+/* HERO SECTION */
+
+.hero {
+    padding: 75px 0;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 65px;
+    line-height: 1.05;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    color: #69776e;
+    line-height: 1.8;
+    margin: 25px 0;
+    font-size: 17px;
+}
+
+.hero-art {
+    background: var(--mint);
+    height: 390px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.art-card {
+    background: white;
+    width: 290px;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 15px 40px #00000015;
+    transform: rotate(-4deg);
+}
+
+.art-icon {
+    font-size: 75px;
+    margin: 25px;
+}
+
+.art-card h2 {
+    font-size: 23px;
+}
+
+.art-card p {
+    font-size: 13px;
+    margin: 12px;
+}
+
+.progress {
+    height: 8px;
+    background: #eee;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    width: 72%;
+    background: var(--orange);
+}
+
+/* STATS */
+
+.stats {
+    background: var(--green);
+    color: white;
+    padding: 35px 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+    gap: 20px;
+}
+
+.stats h2 {
+    font-size: 30px;
+}
+
+.stats p {
+    color: #d2e5d8;
+    margin-top: 8px;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 80px 0;
+}
+
+.kicker {
+    color: var(--orange);
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.section h2 {
+    font-size: 42px;
+    margin-bottom: 30px;
+}
+
+/* WHY SKILLORA */
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.why-card {
+    background: white;
+    padding: 30px;
+    border-radius: 13px;
+    border: 1px solid #dce2d9;
+    transition: .3s;
+}
+
+.why-card:hover {
+    transform: translateY(-7px);
+}
+
+.why-card:first-child {
+    background: #f3d66b;
+}
+
+.symbol {
+    font-size: 40px;
+    margin-bottom: 25px;
+}
+
+.why-card h3 {
+    margin-bottom: 12px;
+}
+
+.why-card p {
+    color: #69776e;
+    line-height: 1.7;
+}
+
+/* COURSES */
+
+.courses-section {
+    background: #eef3eb;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.course {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    transition: .3s;
+    border: 1px solid #dce2d9;
+}
+
+.course:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px #00000012;
+}
+
+.course-band {
+    height: 10px;
+    background: var(--orange);
+}
+
+.course:nth-child(2) .course-band {
+    background: var(--green);
+}
+
+.course:nth-child(3) .course-band {
+    background: #f3d66b;
+}
+
+.course-body {
+    padding: 25px;
+}
+
+.course-emoji {
+    font-size: 45px;
+    margin: 25px 0 15px;
+}
+
+.course h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.course p {
+    color: #69776e;
+    line-height: 1.6;
+    min-height: 48px;
+}
+
+.topic-toggle {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    background: transparent;
+    border: 1px solid #dce2d9;
+    border-radius: 7px;
+    color: var(--green);
+    font-weight: bold;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+}
+
+.topic-toggle:hover {
+    background: var(--mint);
+}
+
+.topic-list {
+    display: none;
+    padding-top: 12px;
+}
+
+.topic-list.open {
+    display: block;
+}
+
+.topic-list a {
+    display: block;
+    background: #f2f5ef;
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #43584b;
+    font-size: 13px;
+}
+
+.topic-list a:hover {
+    background: var(--mint);
+    color: var(--green);
+}
+
+/* LEARNING JOURNEY */
+
+.path {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.path-step {
+    padding: 25px;
+    border-top: 3px solid var(--orange);
+}
+
+.path-step small {
+    color: var(--orange);
+    font-weight: bold;
+}
+
+.path-step h3 {
+    margin: 15px 0;
+}
+
+.path-step p {
+    color: #69776e;
+    line-height: 1.7;
+}
+
+/* CONTACT */
+
+.join {
+    background: var(--orange);
+    color: white;
+    padding: 60px 0;
+}
+
+.join-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.join h2 {
+    font-size: 38px;
+}
+
+.join p {
+    margin-top: 12px;
+}
+
+.join .btn {
+    background: var(--dark);
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+footer p {
+    color: #c6d4ca;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .course-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .why-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 560px) {
+    .nav {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero-art {
+        height: 320px;
+    }
+
+    .stats-grid,
+    .course-grid,
+    .why-grid,
+    .path {
+        grid-template-columns: 1fr;
+    }
+
+    .join-inner {
+        display: block;
+    }
+
+    .join .btn {
+        margin-top: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+<div class="wrap nav">
+
+    <div class="logo">skill<span>ora.</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#why">Why Us</a>
+        <a href="#courses">Courses</a>
+        <a href="#journey">Journey</a>
+    </nav>
+
+    <a href="#courses" class="nav-btn">Explore ↗</a>
+
+</div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="wrap hero-grid">
+
+    <div>
+        <div class="eyebrow">WELCOME TO SKILLORA</div>
+
+        <h1>
+            Curiosity can take you
+            <span>Anywhere.</span>
+        </h1>
+
+        <p>
+            A friendly space to explore technology,
+            build practical skills and turn your ideas
+            into something amazing.
+        </p>
+
+        <a href="#courses" class="btn">
+            Explore Courses →
+        </a>
+    </div>
+
+    <div class="hero-art">
+
+        <div class="art-card">
+            <div>YOUR LEARNING SPACE ✦</div>
+
+            <div class="art-icon">🌱</div>
+
+            <h2>Grow One Skill at a Time</h2>
+
+            <p>Learn • Try • Create • Repeat</p>
+
+            <div class="progress">
+                <span></span>
+            </div>
+
+            <p>Learning Progress: 72%</p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- STATS -->
+
+<section class="stats">
+<div class="wrap stats-grid">
+
+    <div>
+        <h2>03</h2>
+        <p>Learning Paths</p>
+    </div>
+
+    <div>
+        <h2>15+</h2>
+        <p>Core Topics</p>
+    </div>
+
+    <div>
+        <h2>01</h2>
+        <p>Curious You</p>
+    </div>
+
+    <div>
+        <h2>∞</h2>
+        <p>Possibilities</p>
+    </div>
+
+</div>
+</section>
+
+<!-- WHY US -->
+
+<section class="section" id="why">
+<div class="wrap">
+
+    <div class="kicker">THE SKILLORA DIFFERENCE</div>
+
+    <h2>Learning Should Feel Like an Adventure.</h2>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+            <div class="symbol">🧩</div>
+            <h3>Learn in Little Pieces</h3>
+            <p>
+                Understand one concept at a time
+                and build your confidence.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <div class="symbol">🛠️</div>
+            <h3>Make Something</h3>
+            <p>
+                Connect your knowledge with
+                small projects and examples.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <div class="symbol">🌈</div>
+            <h3>Stay Curious</h3>
+            <p>
+                Explore different fields and
+                discover your interests.
+            </p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- COURSES -->
+
+<section class="section courses-section" id="courses">
+<div class="wrap">
+
+    <div class="kicker">CHOOSE YOUR ADVENTURE</div>
+
+    <h2>Explore Learning Paths</h2>
+
+    <div class="course-grid">
+
+        <!-- WEB DESIGN -->
+
+        <div class="course">
+            <div class="course-band"></div>
+
+            <div class="course-body">
+
+                <div class="course-emoji">🖥️</div>
+
+                <h3>Web Design</h3>
+
+                <p>
+                    Turn your ideas into beautiful
+                    and creative websites.
+                </p>
+
+                <button class="topic-toggle">
+                    View Topics <span>＋</span>
+                </button>
+
+                <div class="topic-list">
+
+                    <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content" target="_blank">
+                        01. HTML Foundations ↗
+                    </a>
+
+                    <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics" target="_blank">
+                        02. CSS Basics ↗
+                    </a>
+
+                    <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content" target="_blank">
+                        03. Page Structure ↗
+                    </a>
+
+                    <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility" target="_blank">
+                        04. Accessible Design ↗
+                    </a>
+
+                    <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website" target="_blank">
+                        05. Create Your First Website ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- PYTHON -->
+
+        <div class="course">
+            <div class="course-band"></div>
+
+            <div class="course-body">
+
+                <div class="course-emoji">🐍</div>
+
+                <h3>Python Basics</h3>
+
+                <p>
+                    Discover programming and develop
+                    logical thinking skills.
+                </p>
+
+                <button class="topic-toggle">
+                    View Topics <span>＋</span>
+                </button>
+
+                <div class="topic-list">
+
+                    <a href="https://docs.python.org/3/tutorial/introduction.html" target="_blank">
+                        01. Introduction to Python ↗
+                    </a>
+
+                    <a href="https://docs.python.org/3/tutorial/introduction.html#using-python-as-a-calculator" target="_blank">
+                        02. Variables and Values ↗
+                    </a>
+
+                    <a href="https://docs.python.org/3/tutorial/controlflow.html" target="_blank">
+                        03. Conditional Statements ↗
+                    </a>
+
+                    <a href="https://docs.python.org/3/tutorial/controlflow.html#for-statements" target="_blank">
+                        04. Loops ↗
+                    </a>
+
+                    <a href="https://docs.python.org/3/tutorial/datastructures.html" target="_blank">
+                        05. Lists ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ARTIFICIAL INTELLIGENCE -->
+
+        <div class="course">
+            <div class="course-band"></div>
+
+            <div class="course-body">
+
+                <div class="course-emoji">🤖</div>
+
+                <h3>AI Explorer</h3>
+
+                <p>
+                    Discover intelligent technologies
+                    and understand the future of AI.
+                </p>
+
+                <button class="topic-toggle">
+                    View Topics <span>＋</span>
+                </button>
+
+                <div class="topic-list">
+
+                    <a href="https://www.ibm.com/think/topics/artificial-intelligence" target="_blank">
+                        01. Introduction to AI ↗
+                    </a>
+
+                    <a href="https://www.ibm.com/think/topics/machine-learning" target="_blank">
+                        02. Machine Learning ↗
+                    </a>
+
+                    <a href="https://www.ibm.com/think/topics/deep-learning" target="_blank">
+                        03. Deep Learning ↗
+                    </a>
+
+                    <a href="https://www.ibm.com/think/topics/natural-language-processing" target="_blank">
+                        04. Natural Language Processing ↗
+                    </a>
+
+                    <a href="https://www.ibm.com/think/topics/generative-ai" target="_blank">
+                        05. Generative AI ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- LEARNING JOURNEY -->
+
+<section class="section" id="journey">
+<div class="wrap">
+
+    <div class="kicker">YOUR NEXT STEPS</div>
+
+    <h2>From I Wonder to I Made It!</h2>
+
+    <div class="path">
+
+        <div class="path-step">
+            <small>STEP 01</small>
+            <h3>Choose an Interest</h3>
+            <p>
+                Select a topic that makes you curious
+                and start exploring.
+            </p>
+        </div>
+
+        <div class="path-step">
+            <small>STEP 02</small>
+            <h3>Explore the Basics</h3>
+            <p>
+                Learn concepts, read resources
+                and practise new skills.
+            </p>
+        </div>
+
+        <div class="path-step">
+            <small>STEP 03</small>
+            <h3>Create a Project</h3>
+            <p>
+                Use your knowledge to create
+                something of your own.
+            </p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="join">
+<div class="wrap join-inner">
+
+    <div>
+        <h2>Your Next Big Idea Starts Here!</h2>
+        <p>Stay curious. Keep exploring. Keep growing.</p>
+    </div>
+
+    <a href="mailto:skillora@example.com" class="btn">
+        Contact Us →
+    </a>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="wrap">
+
+    <h2>skillora.</h2>
+
+    <p>Learn with Curiosity. Create with Confidence.</p>
+
+    <p>© 2026 Skillora | Student Mini Project</p>
+
+</div>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+document.querySelectorAll(".topic-toggle").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const topicList = button.nextElementSibling;
+
+        const isOpen = topicList.classList.toggle("open");
+
+        button.setAttribute("aria-expanded", isOpen);
+
+        button.querySelector("span").textContent =
+            isOpen ? "−" : "＋";
+
+        button.firstChild.textContent =
+            isOpen ? "Hide Topics " : "View Topics ";
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
